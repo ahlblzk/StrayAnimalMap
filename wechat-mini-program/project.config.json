@@ -1,0 +1,17 @@
+{
+  "description": "Stray animal map mini program with cloud development",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.4.7",
+  "appid": "touristappid",
+  "projectname": "stray-animal-map",
+  "miniprogramRoot": "./",
+  "cloudfunctionRoot": "cloudfunctions/"
+}
+

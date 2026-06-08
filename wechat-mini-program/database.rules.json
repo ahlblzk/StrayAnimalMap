@@ -1,0 +1,26 @@
+{
+  "animals": {
+    "read": true,
+    "write": "auth.openid != null"
+  },
+  "tasks": {
+    "read": true,
+    "write": "auth.openid != null"
+  },
+  "posts": {
+    "read": true,
+    "write": "auth.openid != null"
+  },
+  "reports": {
+    "read": "auth.openid != null",
+    "write": "auth.openid != null"
+  },
+  "sightings": {
+    "read": "auth.openid != null",
+    "write": "auth.openid != null"
+  },
+  "users": {
+    "read": "auth.openid != null",
+    "write": "auth.openid != null"
+  }
+}

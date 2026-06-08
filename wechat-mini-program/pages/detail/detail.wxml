@@ -1,0 +1,96 @@
+<view class="page">
+  <view class="nav-pill shell">
+    <view class="nav-brand" bindtap="backHome">
+      <view class="nav-mark"></view>
+      <text>档案详情</text>
+    </view>
+    <button class="ghost-button" size="mini" bindtap="toggleFollow">{{isFollowed ? '已关注' : '关注'}}</button>
+  </view>
+
+  <view class="card detail-cover-wrap">
+    <image wx:if="{{animal.cover}}" class="detail-cover" mode="aspectFill" src="{{animal.cover}}"></image>
+    <view wx:else class="detail-cover empty-cover"></view>
+    <view class="detail-overlay">
+      <text class="status {{animal.status === '紧急' ? 'red' : animal.status === '稳定' ? 'green' : 'amber'}}">{{animal.status}}</text>
+      <view class="detail-title">{{animal.name}} · {{animal.trait}}</view>
+      <view class="meta">{{animal.location}} · {{animal.lastSeenLabel}}</view>
+    </view>
+  </view>
+
+  <view class="card detail-body">
+    <view class="desc">{{animal.note}}</view>
+    <view class="grid-3" style="margin-top: 18rpx;">
+      <view class="card stat-card">
+        <text class="value">{{animal.sightings}}</text>
+        <text class="label">目击</text>
+      </view>
+      <view class="card stat-card">
+        <text class="value">{{animal.followers}}</text>
+        <text class="label">关注</text>
+      </view>
+      <view class="card stat-card">
+        <text class="value">{{openTaskCount}}</text>
+        <text class="label">待任务</text>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+    <view class="section-title">
+      <view>
+        <text class="label">补充目击</text>
+        <view class="sub">看到同一只动物时，直接补进长期档案。</view>
+      </view>
+      <button class="ghost-button" size="mini" bindtap="chooseSightingImage">{{sightingImage ? '已选照片' : '加照片'}}</button>
+    </view>
+    <view class="sighting-form">
+      <textarea class="sighting-input" placeholder="例如：刚在原投喂点附近看到，精神状态稳定" value="{{sightingNote}}" bindinput="updateSightingNote"></textarea>
+      <button class="amber-button" size="mini" bindtap="submitSighting">提交目击</button>
+    </view>
+
+    <view class="divider"></view>
+    <view class="section-title">
+      <view>
+        <text class="label">近期记录</text>
+        <view class="sub">更新越近，现场判断越可靠。</view>
+      </view>
+    </view>
+    <view class="timeline">
+      <block wx:for="{{animal.updates}}" wx:key="time">
+        <view class="timeline-item">
+          <text class="timeline-time">{{item.time}}</text>
+          <text class="timeline-body">{{item.body}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="divider"></view>
+    <view class="section-title">
+      <view>
+        <text class="label">关联任务</text>
+        <view class="sub">需要现场确认、转运或者回执的事项。</view>
+      </view>
+    </view>
+    <view class="list">
+      <block wx:for="{{tasks}}" wx:key="id">
+        <view class="card task-card">
+          <view class="task-head">
+            <text class="status {{item.status === 'done' ? 'green' : item.priority === '紧急' ? 'red' : 'amber'}}">{{item.priority}}</text>
+            <text class="meta">{{item.status}}</text>
+          </view>
+          <view class="task-title">{{item.title}}</view>
+          <view class="task-body">{{item.detail}}</view>
+        </view>
+      </block>
+    </view>
+
+    <view class="section-title" style="margin-top: 18rpx;">
+      <view>
+        <text class="label">继续协作</text>
+        <view class="sub">需要接手任务时直接进入任务页。</view>
+      </view>
+      <button class="amber-button" size="mini" bindtap="goTasks">查看任务</button>
+    </view>
+  </view>
+
+  <view class="footer-space"></view>
+</view>

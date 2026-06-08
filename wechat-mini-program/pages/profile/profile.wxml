@@ -1,0 +1,77 @@
+<view class="page">
+  <view class="nav-pill shell">
+    <view class="nav-brand">
+      <view class="nav-mark"></view>
+      <text>个人中心</text>
+    </view>
+    <button class="ghost-button" size="mini" bindtap="backHome">返回</button>
+  </view>
+
+<view class="card profile-hero">
+    <image wx:if="{{profile.avatar}}" class="avatar" mode="aspectFill" src="{{profile.avatar}}"></image>
+    <view wx:else class="avatar avatar-empty"></view>
+    <view class="profile-info">
+      <view class="profile-name">{{profile.nickname}}</view>
+      <view class="meta">{{profile.city}}</view>
+      <text class="status green" wx:if="{{profile.verified}}">已认证志愿者</text>
+    </view>
+  </view>
+
+  <view class="grid-3 section">
+    <view class="card stat-card">
+      <text class="value">{{impact.sightingCount}}</text>
+      <text class="label">线索沉淀</text>
+    </view>
+    <view class="card stat-card">
+      <text class="value">{{impact.acceptedTasks}}</text>
+      <text class="label">接单数量</text>
+    </view>
+    <view class="card stat-card">
+      <text class="value">{{impact.completedTasks}}</text>
+      <text class="label">已回执</text>
+    </view>
+  </view>
+
+  <view class="card section" style="padding: 20rpx;">
+    <view class="section-title">
+      <view>
+        <text class="label">我的入口</text>
+        <view class="sub">关注、任务、认证都在这里查看。</view>
+      </view>
+    </view>
+    <view class="profile-list">
+      <view class="profile-row">
+        <text>我的关注动物</text>
+        <text>{{profile.follows.length}}</text>
+      </view>
+      <view class="profile-row">
+        <text>任务回执</text>
+        <text>{{impact.completedTasks}}</text>
+      </view>
+      <view class="profile-row">
+        <text>发布线索</text>
+        <text>{{impact.publishedReports}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card section" style="padding: 20rpx;">
+    <view class="section-title">
+      <view>
+        <text class="label">关注的动物</text>
+        <view class="sub">点击可以回到对应档案。</view>
+      </view>
+    </view>
+    <view class="follow-list">
+      <view wx:if="{{followedAnimals.length === 0}}" class="meta">还没有关注动物。</view>
+      <block wx:for="{{followedAnimals}}" wx:key="id">
+        <view class="follow-row" bindtap="openDetail" data-id="{{item.id}}">
+          <text>{{item.name}} · {{item.trait}}</text>
+          <text class="meta">{{item.status}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="footer-space"></view>
+</view>

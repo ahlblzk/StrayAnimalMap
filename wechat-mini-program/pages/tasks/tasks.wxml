@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="nav-pill shell">
+    <view class="nav-brand" bindtap="backHome">
+      <view class="nav-mark"></view>
+      <text>救助任务</text>
+    </view>
+    <button class="ghost-button" size="mini" bindtap="backHome">返回</button>
+  </view>
+
+  <view class="title-block">
+    <text class="eyebrow">社区协作</text>
+    <view class="title">把“谁来做”变成“谁负责”</view>
+    <view class="desc">接单、执行、上传回执，都在同一个任务流里闭环。</view>
+  </view>
+
+  <view class="filter-row">
+    <block wx:for="{{filters}}" wx:key="key">
+      <button class="chip {{filter === item.key ? 'active' : ''}}" bindtap="changeFilter" data-key="{{item.key}}">
+        {{item.label}}
+      </button>
+    </block>
+  </view>
+
+  <view class="list">
+    <view wx:if="{{displayTasks.length === 0}}" class="card task-wrap">
+      <view class="task-title">暂时没有任务</view>
+      <view class="task-body">切换筛选，或者回到地图查看新的线索。</view>
+    </view>
+    <block wx:for="{{displayTasks}}" wx:key="id">
+      <view class="card task-wrap {{item.status === 'done' ? 'done' : ''}}">
+        <view class="task-head">
+          <text class="status {{item.status === 'done' ? 'green' : item.priority === '紧急' ? 'red' : 'amber'}}">{{item.priority}}</text>
+          <text class="meta">{{item.status}}</text>
+        </view>
+        <view class="task-title">{{item.title}}</view>
+        <view class="task-body">{{item.detail}}</view>
+        <view wx:if="{{item.receipt && item.receipt.text}}" class="receipt-box">
+          <view class="meta">完成回执</view>
+          <view class="task-body">{{item.receipt.text}}</view>
+          <image wx:if="{{item.receipt.image}}" class="receipt-image" mode="aspectFill" src="{{item.receipt.image}}"></image>
+        </view>
+        <view wx:if="{{item.status === 'open'}}" class="action-row">
+          <button class="amber-button" size="mini" bindtap="acceptTask" data-id="{{item.id}}">我来接</button>
+        </view>
+        <view wx:elif="{{item.status === 'mine'}}" class="action-row">
+          <textarea class="receipt-input" placeholder="写下完成情况、动物状态或交接说明" value="{{receiptText}}" bindinput="updateReceipt"></textarea>
+          <button class="ghost-button" size="mini" bindtap="chooseReceiptImage">{{receiptImage ? '已选择照片' : '添加照片'}}</button>
+          <button class="amber-button" size="mini" bindtap="finishTask" data-id="{{item.id}}">上传回执</button>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="footer-space"></view>
+</view>

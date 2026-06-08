@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.DS_Store
+
+# Local logs
+*.log
+
+# Backend builds
+backend-admin/dist/
+backend-admin/node_modules/
+backend-api/node_modules/
+
+# Native build output
+android/.gradle/
+android/build/
+android/app/build/
+ios/DerivedData/
+ios/*.xcodeproj/

@@ -1,0 +1,10 @@
+{
+  "name": "stray-animal-map-miniprogram",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "check": "npm run prepare:cloud && npm run validate",
+    "prepare:cloud": "node scripts/prepare-cloudfunctions.js",
+    "validate": "node scripts/validate.js"
+  }
+}

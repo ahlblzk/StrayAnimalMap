@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="nav-pill shell">
+    <view class="nav-brand">
+      <view class="nav-mark"></view>
+      <text>社区动态</text>
+    </view>
+    <button class="ghost-button" size="mini" bindtap="backHome">返回</button>
+  </view>
+
+  <view class="title-block">
+    <text class="eyebrow">城市协作</text>
+    <view class="title">社区不是普通帖子流</view>
+    <view class="desc">这里沉淀投喂点维护、绝育记录、回访进展和救助进度。</view>
+  </view>
+
+  <view class="filter-row">
+    <block wx:for="{{filters}}" wx:key="key">
+      <button class="chip {{filter === item.key ? 'active' : ''}}" bindtap="changeFilter" data-key="{{item.key}}">
+        {{item.label}}
+      </button>
+    </block>
+  </view>
+
+  <view class="list">
+    <view wx:if="{{displayPosts.length === 0}}" class="card post-card">
+      <view class="post-title">没有找到内容</view>
+      <view class="post-body">换个分类看看，或者去发布新的线索。</view>
+    </view>
+    <block wx:for="{{displayPosts}}" wx:key="id">
+      <view class="card post-card" bindtap="openAnimal" data-id="{{item.animalId}}">
+        <image wx:if="{{item.image}}" class="post-cover" mode="aspectFill" src="{{item.image}}"></image>
+        <view class="post-kind">{{item.kind}}</view>
+        <view class="post-title">{{item.title}}</view>
+        <view class="post-body">{{item.body}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="footer-space"></view>
+</view>

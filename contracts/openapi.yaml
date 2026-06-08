@@ -1,0 +1,113 @@
+openapi: 3.0.3
+info:
+  title: Stray Animal Map API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8787/api
+paths:
+  /health:
+    get:
+      summary: Service health
+      responses:
+        "200":
+          description: Healthy
+  /dashboard:
+    get:
+      summary: Dashboard aggregates
+      responses:
+        "200":
+          description: Dashboard payload
+  /animals:
+    get:
+      summary: List animals
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+        - in: query
+          name: status
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Animal list
+    post:
+      summary: Create an animal record
+      responses:
+        "201":
+          description: Animal created
+  /animals/{id}:
+    patch:
+      summary: Update an animal record
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Animal updated
+  /reports:
+    get:
+      summary: List incoming reports
+      responses:
+        "200":
+          description: Report list
+    post:
+      summary: Submit a field report
+      responses:
+        "201":
+          description: Report created
+  /reports/{id}/review:
+    post:
+      summary: Approve or reject a report
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Report reviewed
+  /tasks:
+    get:
+      summary: List rescue tasks
+      responses:
+        "200":
+          description: Task list
+    post:
+      summary: Create a rescue task
+      responses:
+        "201":
+          description: Task created
+  /tasks/{id}:
+    patch:
+      summary: Update task status or assignment
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: Task updated
+  /feed:
+    get:
+      summary: List community posts
+      responses:
+        "200":
+          description: Feed list
+  /users:
+    get:
+      summary: List volunteers and users
+      responses:
+        "200":
+          description: User list
+  /users/{id}:
+    patch:
+      summary: Update user status or verification
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: User updated
+components:
+  parameters:
+    Id:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: string

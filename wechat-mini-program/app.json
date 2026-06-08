@@ -1,0 +1,63 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/report/report",
+    "pages/tasks/tasks",
+    "pages/feed/feed",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarTitleText": "流浪动物地图",
+    "navigationBarBackgroundColor": "#0b1114",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0b1114",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#a8aaa4",
+    "selectedColor": "#f2ae4b",
+    "backgroundColor": "#0b1114",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "地图",
+        "iconPath": "assets/tab/map-a8aaa4.png",
+        "selectedIconPath": "assets/tab/map-f2ae4b.png"
+      },
+      {
+        "pagePath": "pages/report/report",
+        "text": "发布",
+        "iconPath": "assets/tab/report-a8aaa4.png",
+        "selectedIconPath": "assets/tab/report-f2ae4b.png"
+      },
+      {
+        "pagePath": "pages/tasks/tasks",
+        "text": "任务",
+        "iconPath": "assets/tab/tasks-a8aaa4.png",
+        "selectedIconPath": "assets/tab/tasks-f2ae4b.png"
+      },
+      {
+        "pagePath": "pages/feed/feed",
+        "text": "社区",
+        "iconPath": "assets/tab/feed-a8aaa4.png",
+        "selectedIconPath": "assets/tab/feed-f2ae4b.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/tab/profile-a8aaa4.png",
+        "selectedIconPath": "assets/tab/profile-f2ae4b.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于展示附近流浪动物线索、发布发现位置和规划救助任务。"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation"],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

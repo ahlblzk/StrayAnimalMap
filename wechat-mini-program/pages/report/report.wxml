@@ -1,0 +1,60 @@
+<view class="page">
+  <view class="nav-pill shell">
+    <view class="nav-brand" bindtap="backHome">
+      <view class="nav-mark"></view>
+      <text>发布线索</text>
+    </view>
+    <button class="ghost-button" size="mini" bindtap="chooseImage">加照片</button>
+  </view>
+
+  <view class="title-block">
+    <text class="eyebrow">3 步完成</text>
+    <view class="title">把现场线索发出来</view>
+    <view class="desc">定位、照片、描述三项组合，能让社区更快判断救助优先级。</view>
+  </view>
+
+  <view class="card" style="padding: 20rpx;">
+    <view class="upload-card" bindtap="chooseImage">
+      <text class="upload-icon">+</text>
+      <view class="upload-text">{{image ? '已选择现场照片' : '添加现场照片'}}</view>
+      <view class="meta">可选，但建议上传。</view>
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">动物类型</view>
+      <picker mode="selector" range="{{types}}" value="{{typeIndex}}" bindchange="chooseType">
+        <view class="picker">{{types[typeIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">外观特征</view>
+      <input class="input" placeholder="例如：左耳缺角、后腿跛行" value="{{trait}}" data-field="trait" bindinput="updateField" />
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">发现位置</view>
+      <input class="input" placeholder="例如：青年路便利店后巷" value="{{location}}" data-field="location" bindinput="updateField" />
+      <view class="location-row">
+        <text class="meta">{{locationStatus}}</text>
+        <button class="ghost-button" size="mini" bindtap="loadLocation">重新定位</button>
+      </view>
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">紧急程度</view>
+      <picker mode="selector" range="{{urgencies}}" value="{{urgencyIndex}}" bindchange="chooseUrgency">
+        <view class="picker">{{urgencies[urgencyIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="field-block">
+      <view class="field-label">当前情况</view>
+      <textarea class="textarea" placeholder="描述是否可接近、健康状态、周边环境等" value="{{note}}" data-field="note" bindinput="updateField"></textarea>
+    </view>
+
+    <button class="amber-button" bindtap="submit">提交线索</button>
+  </view>
+
+  <view class="footer-space"></view>
+</view>
